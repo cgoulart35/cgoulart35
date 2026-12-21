@@ -31,6 +31,11 @@ if (!fs.existsSync('dist/index.html')) fail('dist/ is missing: run node scripts/
 else {
   const html = fs.readFileSync('dist/index.html', 'utf8');
   if (html.includes('{{')) fail('dist/index.html still has a {{placeholder}}');
+  for (const f of ['404.html', 'robots.txt', 'sitemap.xml', 'img/apple-touch-icon.png']) if (!fs.existsSync('dist/' + f)) fail(`dist/${f} is missing`);
+  const nf = fs.existsSync('dist/404.html') ? fs.readFileSync('dist/404.html', 'utf8') : '';
+  if (nf.includes('{{')) fail('dist/404.html still has a {{placeholder}}');
+  [...nf.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(m => { try { new vm.Script(m[1]); } catch (e) { fail(`dist/404.html inline script: ${e.message}`); } });
+  [...nf.matchAll(/(?:src|href)="\/([^"#:]+?)"/g)].forEach(m => { if (!fs.existsSync('dist/' + m[1])) fail(`dist/404.html points at missing /${m[1]}`); });
   [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, i) => { try { new vm.Script(m[1]); } catch (e) { fail(`dist/index.html inline script ${i + 1}: ${e.message}`); } });
   for (const f of ['art.js', 'data.js', 'snd/clips.js']) try { new vm.Script(fs.readFileSync('dist/' + f, 'utf8')); } catch (e) { fail(`dist/${f}: ${e.message}`); }
   const local = [...html.matchAll(/(?:src|href)="([^"#:]+?)"/g)].map(m => m[1]).filter(f => !f.includes('${')).concat(D.featured.map(p => p.img), ['snd/clips.js']);

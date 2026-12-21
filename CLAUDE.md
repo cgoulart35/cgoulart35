@@ -62,4 +62,4 @@ sections), **qa** (full check before pushing).
 
 Terminal (`` ` `` or the `>_` button): help, whoami, ls, open, cat about, neofetch, links, play riff (Trivium's "Crown
 In The Grave" opening, bars 1–4), storm (a burst of strikes), sound on|off, sudo, rm, clear, exit. Logo: five clicks
-cracks it. Jump list: ⌘K. Headings decode like a hack. Random lightning strikes elements on both site and profile.
+cracks it. Jump list: ⌘K. Headings decode like a hack. Random lightning strikes elements on both site and profile. Konami code (↑↑↓↓←→←→ B A, or swipes then two taps on a phone) sets off a storm. Missing pages get site/404.html ("Struck by lightning").

@@ -17,11 +17,16 @@ await import('../src/art.js');
 fs.rmSync('dist', { recursive: true, force: true });
 fs.cpSync('site', 'dist', { recursive: true });
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-let html = fs.readFileSync('site/index.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
-  if (!(k in DATA)) throw new Error(`site/index.html uses {{${k}}}, which isn't in the data`);
-  return esc(DATA[k]);
-});
-fs.writeFileSync('dist/index.html', html);
+for (const page of ['index.html', '404.html']) {   // 404.html: GitHub Pages serves it for any missing page
+  const html = fs.readFileSync(`site/${page}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
+    if (!(k in DATA)) throw new Error(`site/${page} uses {{${k}}}, which isn't in the data`);
+    return esc(DATA[k]);
+  });
+  fs.writeFileSync(`dist/${page}`, html);
+}
+// for search engines: one page, refreshed when the data is
+fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${DATA.site}/sitemap.xml\n`);
+fs.writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${DATA.site}/</loc><lastmod>${(DATA.fetched || new Date().toISOString()).slice(0, 10)}</lastmod></url></urlset>\n`);
 fs.copyFileSync('src/art.js', 'dist/art.js');
 fs.writeFileSync('dist/data.js', '// Built by scripts/build.mjs from src/content.js and data/live.json. Do not edit.\nglobalThis.DATA = ' + JSON.stringify(DATA) + ';\n');
 // sound clips inlined into one script: it loads only when someone turns sound on, and also works from file://

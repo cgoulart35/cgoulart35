@@ -71,6 +71,15 @@ for (const [w, h, mobile, tag] of [[1440, 900, false, 'desktop'], [390, 844, tru
     ok(`site ${tag}: amp button by tap matches its state`, !a1.on && !a1.green && /off/.test(a1.label) && a2.on && a2.green && a2.state === 'running', JSON.stringify([a1, a2]));
     ok(`site ${tag}: sound off by tap, button not green`, !s2.pressed && /Sound off/.test(s2.label) && !s2.green, JSON.stringify(s2));
   }
+  // Konami code: keys on a computer, swipes + two taps on a phone
+  await ev(`scrollTo({top:0,behavior:'instant'})`);
+  if (!mobile) for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'])
+    for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code: key.length > 1 ? key : 'Key' + key.toUpperCase(), windowsVirtualKeyCode: { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, b: 66, a: 65 }[key] });
+  else { const t = (type, x, y) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    // gestures start on plain page (no link, button or canvas under the finger), so the taps don't open anything
+    const [px, py] = await ev(`(()=>{for(let y=200;y<innerHeight-120;y+=20)for(let x=60;x<innerWidth-60;x+=15){const e=document.elementFromPoint(x,y);if(e&&!e.closest('a,button,canvas,input,svg,img,.card'))return [x,y]}return [195,420]})()`);
+    for (const [dx, dy] of [[0, -90], [0, -90], [0, 90], [0, 90], [-90, 0], [90, 0], [-90, 0], [90, 0], [0, 0], [0, 0]]) { await t('touchStart', px, py); if (dx || dy) await t('touchMove', px + dx, py + dy); await t('touchEnd', px + dx, py + dy); await z(60); } }
+  ok(`site ${tag}: Konami code sets off a storm`, await ev(`bursting`), '');
   ok(`site ${tag}: no script errors`, !errors.length, errors.join(' | '));
   // the profile preview
   errors.length = 0;
