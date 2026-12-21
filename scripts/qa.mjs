@@ -33,7 +33,7 @@ const layout = async label => {
 };
 
 for (const [w, h, mobile, tag] of [[1440, 900, false, 'desktop'], [390, 844, true, 'phone']]) {
-  await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
+  await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile }); await cdp('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: mobile ? 5 : 1 });
   // the site
   errors.length = 0;
   await cdp('Page.navigate', { url: 'file://' + path.join(root, 'dist/index.html') }); await z(1800);
@@ -45,8 +45,32 @@ for (const [w, h, mobile, tag] of [[1440, 900, false, 'desktop'], [390, 844, tru
   const jump = await ev(`(async()=>{pal();await new Promise(r=>setTimeout(r,100));$('q').value='activity';$('q').dispatchEvent(new Event('input'));
     $('q').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,900));return Math.abs(document.getElementById('activity').getBoundingClientRect().top)<200})()`);
   ok(`site ${tag}: jump list goes to Activity`, jump);
-  const crack = await ev(`(async()=>{scrollTo(0,0);await new Promise(r=>setTimeout(r,300));crack();await new Promise(r=>setTimeout(r,120));return {cracked:$('lw').classList.contains('cracked'),zapped:document.querySelectorAll('.zap').length}})()`);
+  const crack = await ev(`(async()=>{scrollTo({top:0,behavior:'instant'});await new Promise(r=>setTimeout(r,300));let zapped=0;const mo=new MutationObserver(()=>{zapped=Math.max(zapped,document.querySelectorAll('.zap').length)});mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});crack();await new Promise(r=>setTimeout(r,400));mo.disconnect();return {cracked:$('lw').classList.contains('cracked'),zapped}})()`);
   ok(`site ${tag}: logo crack`, crack?.cracked && crack?.zapped > 0, JSON.stringify(crack));
+  if (mobile) {
+    // a real finger: strum the strings with the amp on (page must not scroll), slide along the chart, sound button in sync
+    const touch = async (pts) => { const t = (type, [x, y]) => cdp('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+      await t('touchStart', pts[0]); for (const p of pts.slice(1)) { await t('touchMove', p); await z(16); } await t('touchEnd', pts.at(-1)); await z(150); };
+    const box = id => ev(`(async()=>{const e=$('${id}');e.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,500));const b=e.getBoundingClientRect();return {x:b.left,y:b.top,w:b.width,h:b.height,sy:scrollY}})()`);
+    await ev(`$('amp').getAttribute('aria-pressed')==='true'||$('amp').click();window.__ch=0;chug=()=>window.__ch++`);
+    const g = await box('gt'); await touch(Array.from({ length: 12 }, (_, i) => [g.x + g.w / 2, g.y + 4 + i * 12]));
+    const st = await ev(`({chugs:window.__ch,scrolled:scrollY})`);
+    ok(`site ${tag}: strum the strings by touch`, st.chugs >= 5 && Math.abs(st.scrolled - g.sy) < 2, JSON.stringify({ ...st, before: g.sy }));
+    const c = await box('storm'); const cell = await ev(`(()=>{const r=[...$('storm').querySelectorAll('[data-i]')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);const b=r[Math.floor(r.length/2)];return {x:b.left+b.width/2,y:b.top+b.height/2}})()`);
+    await touch([[cell.x, cell.y]]); const cap1 = await ev(`$('cap').textContent`);
+    await touch(Array.from({ length: 8 }, (_, i) => [cell.x + i * 9, cell.y])); const cap2 = await ev(`$('cap').textContent`);
+    ok(`site ${tag}: point at a day by touch`, /contribution/.test(cap1) && !/Point at/.test(cap1) && /contribution/.test(cap2) && cap1 !== cap2, JSON.stringify([cap1, cap2]));
+    const s1 = await ev(`(async()=>{await new Promise(r=>setTimeout(r,300));return {pressed:sfx(),wait:$('snd').classList.contains('wait'),state:ac?.state,label:$('snd').textContent}})()`);
+    const b = await ev(`(()=>{const e=$('snd');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
+    await touch([[b.x, b.y]]); await z(300);
+    const s2 = await ev(`({pressed:sfx(),label:$('snd').textContent,green:getComputedStyle($('snd')).borderColor===getComputedStyle(document.documentElement).getPropertyValue('--volt').trim()||getComputedStyle($('snd')).color==='rgb(183, 232, 75)'})`);
+    ok(`site ${tag}: sound on by default, button matches the audio`, s1.pressed && (s1.wait === (s1.state !== 'running')) && /Sound on/.test(s1.label) === (s1.state === 'running'), JSON.stringify(s1));
+    const amp = async () => { const r = await ev(`(()=>{const e=$('amp');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`); await touch([[r.x, r.y]]); await z(300);
+      return ev(`({on:$('amp').getAttribute('aria-pressed')==='true',label:$('amp').textContent,green:getComputedStyle($('amp')).color==='rgb(183, 232, 75)',state:ac?.state})`); };
+    const a1 = await amp(), a2 = await amp();   // the strum test left it on: off, then on again
+    ok(`site ${tag}: amp button by tap matches its state`, !a1.on && !a1.green && /off/.test(a1.label) && a2.on && a2.green && a2.state === 'running', JSON.stringify([a1, a2]));
+    ok(`site ${tag}: sound off by tap, button not green`, !s2.pressed && /Sound off/.test(s2.label) && !s2.green, JSON.stringify(s2));
+  }
   ok(`site ${tag}: no script errors`, !errors.length, errors.join(' | '));
   // the profile preview
   errors.length = 0;

@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.55 'Barlow'
 :focus-visible{outline:2px solid var(--volt);outline-offset:3px}
 h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1}h2{font-size:2.1rem;margin-bottom:20px}h3{font-size:1.65rem}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:6px;background:#121a31d9;font-size:.9375rem;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s}
-.btn:hover,.btn[aria-pressed=true]{border-color:var(--volt);color:var(--volt)}.btn svg{flex:none;opacity:.9}.btn kbd{font:400 .6875rem var(--mono);color:var(--fog)}
+.btn[aria-pressed=true]{border-color:var(--volt);color:var(--volt)}@media(hover:hover){.btn:hover{border-color:var(--volt);color:var(--volt)}}.btn svg{flex:none;opacity:.9}.btn.wait{border-color:#b7e84b66;color:inherit;animation:wt 2.4s ease-in-out infinite}@keyframes wt{50%{border-color:#b7e84b22}}.btn kbd{font:400 .6875rem var(--mono);color:var(--fog)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .hero{position:relative;height:min(740px,96svh);min-height:640px;overflow:hidden;background:radial-gradient(60% 80% at 70% 45%,#1a2750,transparent 75%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -29,13 +29,13 @@ section{padding-top:72px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .card{position:relative;display:grid;grid-template-columns:118px 1fr;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden;text-decoration:none;transition:border-color .25s,transform .25s}
-.card:hover{border-color:var(--a);transform:translateY(-3px)}.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--ang),transparent 0 74%,color-mix(in srgb,var(--a) 45%,transparent) 84%,var(--a) 93%,#fff 95%,transparent 100%);filter:drop-shadow(0 0 4px var(--a));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 9s linear infinite;pointer-events:none}.card:nth-child(2)::after{animation-delay:-2.2s}.card:nth-child(3)::after{animation-delay:-4.4s}.card:nth-child(4)::after{animation-delay:-6.6s}@keyframes edge{to{--ang:360deg}}.card img{width:100%;height:100%;min-height:172px;object-fit:cover;position:absolute;inset:0;transition:transform .5s}.pic{position:relative;overflow:hidden;background:#0a0b0b}.card:hover img{transform:scale(1.06)}
+@media(hover:hover){.card:hover{border-color:var(--a);transform:translateY(-3px)}}.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--ang),transparent 0 74%,color-mix(in srgb,var(--a) 45%,transparent) 84%,var(--a) 93%,#fff 95%,transparent 100%);filter:drop-shadow(0 0 4px var(--a));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 9s linear infinite;pointer-events:none}.card:nth-child(2)::after{animation-delay:-2.2s}.card:nth-child(3)::after{animation-delay:-4.4s}.card:nth-child(4)::after{animation-delay:-6.6s}@keyframes edge{to{--ang:360deg}}.card img{width:100%;height:100%;min-height:172px;object-fit:cover;position:absolute;inset:0;transition:transform .5s}.pic{position:relative;overflow:hidden;background:#0a0b0b}@media(hover:hover){.card:hover img{transform:scale(1.06)}}
 #gbot img,#longnight img{object-fit:contain}#longnight .pic{background:radial-gradient(#5c2a08,#170d1c 75%)}#longnight img{padding:18px}#zipplepop img{object-position:74% 50%}
 .txt{padding:18px 20px;display:flex;flex-direction:column;gap:8px}.txt p{font-size:.9375rem;line-height:1.45;color:#c2cbdd}.bad{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .bad span{display:inline-flex;font:400 .6875rem/22px var(--mono);background:#1c2746;border-radius:4px;overflow:hidden;color:var(--fog)}.bad i,.bad b{padding:0 7px;font-style:normal;font-weight:400}.bad b{background:color-mix(in srgb,var(--a) 22%,#121a31);color:var(--a)}
 .more{list-style:none;margin:20px 0 0;padding:0}.more a{display:grid;grid-template-columns:5fr 6fr 60px;gap:20px;padding:11px 0;border-bottom:1px solid var(--edge);text-decoration:none;font-size:.9375rem;transition:color .2s}.more a:hover{color:var(--volt)}.more b{font-weight:600;overflow-wrap:anywhere}.more span,.more i{color:var(--fog);font-style:normal}.more i{text-align:right}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:14px}.box{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:18px 20px;min-width:0}
-#storm svg{display:block;width:100%;height:auto}.cap{font-size:.9375rem;color:var(--fog);margin-top:10px;min-height:1.5em}
+#storm svg{display:block;width:100%;height:auto;touch-action:pan-y}#gt.on{touch-action:none}.cap{font-size:.9375rem;color:var(--fog);margin-top:10px;min-height:1.5em}
 .feed{list-style:none;margin:0;padding:0;font-size:.9375rem}.feed li{display:grid;grid-template-columns:58px 1fr;padding:6px 0}.feed span{color:var(--fog)}
 .lang{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin:14px 0 8px}.key{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:.875rem;color:var(--fog)}.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);margin:26px 0 20px;position:relative}.flow::before{content:"";position:absolute;left:10%;right:10%;top:11px;height:2px;background:var(--edge)}
@@ -82,7 +82,7 @@ for(const[i,a]of[['lk',D.links],['sp',D.support]])html(i,a,l=>`<a class="btn" hr
 html('strip',D.stats,x=>`<span><b>${x[0]}</b> ${x[1]}</span>`);
 html('feed',D.feed,f=>`<li><span>${f[0]}</span>${f[1]}</li>`);html('tools',D.tools,t=>`<span><i>${t}</i></span>`);
 const narrow=matchMedia('(max-width:600px)'),SD=()=>narrow.matches?recent(D):D;function storm(){$('storm').innerHTML=stormSVG(SD())}storm();narrow.onchange=storm;const idle='Lightning strikes the five busiest days. Point at a day for its count.';$('cap').textContent=idle;
-$('storm').onpointerover=e=>{const i=e.target.dataset?.i;if(i){const d=SD().days[i];$('cap').textContent=new Date(d[0]+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+': '+d[1]+(d[1]===1?' contribution':' contributions')}};$('storm').onpointerleave=()=>$('cap').textContent=idle;
+const day=e=>{const el=e.pointerType==='mouse'?e.target:document.elementFromPoint(e.clientX,e.clientY),i=el?.dataset?.i;if(i){const d=SD().days[i];$('cap').textContent=new Date(d[0]+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+': '+d[1]+(d[1]===1?' contribution':' contributions')}};$('storm').onpointerover=$('storm').onpointerdown=$('storm').onpointermove=day;$('storm').onpointerleave=e=>{if(e.pointerType==='mouse')$('cap').textContent=idle};
 // how it ships: plays by itself until you take over
 let proj='GBot',st=0,auto=!calm,seen=false;function ship(){html('tabs',Object.keys(D.ship),k=>`<button class="btn" aria-pressed="${k===proj}">${k}</button>`);html('flow',D.ship[proj],(s,i)=>`<button class="${i<st?'done':''}"${i===st?' aria-current="step"':''}>${s[0]}<small>${s[1]}</small></button>`);$('say').textContent=D.ship[proj][st][1]}ship();
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){proj=b.textContent;st=0;ship()}};$('flow').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;st=[...$('flow').children].indexOf(b);ship();$('flow').children[st].focus()}};
@@ -138,7 +138,7 @@ $('hero').onpointermove=e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1};new Intersect
 // guitar tile: seven strings that move when you brush them
 const SY=i=>20+i*16;
 const gc=$('gt'),q=gc.getContext('2d'),ss=Array.from({length:7},()=>0);let gv=false,gp=null;function strum(t){if(gv||calm){const w=gc.clientWidth,h=150,r=Math.min(devicePixelRatio||1,2);if(gc.width!==w*r){gc.width=w*r;gc.height=h*r}q.setTransform(r,0,0,r,0,0);q.clearRect(0,0,w,h);ss.forEach((a,i)=>{ss[i]*=.97;q.strokeStyle=a>.8?'#b7e84b':'#6c7aa3';q.lineWidth=.9+i*.45;q.beginPath();for(let x=0;x<=w;x+=6)q.lineTo(x,SY(i)+a*Math.sin(Math.PI*x/w)*Math.sin(t*.06+i));q.stroke()})}if(!calm)requestAnimationFrame(strum)}
-gc.onpointermove=e=>{const y=e.offsetY;if(gp!==null)for(let i=0;i<7;i++)if((gp-SY(i))*(y-SY(i))<0){ss[i]=7;chug(i)}gp=y};gc.onpointerleave=()=>gp=null;new IntersectionObserver(e=>{gv=e[0].isIntersecting;if(gv)for(let i=0;i<7;i++)setTimeout(()=>ss[i]=6,i*70)}).observe(gc);requestAnimationFrame(strum);
+gc.onpointermove=e=>{const y=e.offsetY;if(gp!==null)for(let i=0;i<7;i++)if((gp-SY(i))*(y-SY(i))<0){ss[i]=7;chug(i)}gp=y};gc.onpointerdown=e=>gp=e.offsetY;gc.onpointerup=gc.onpointercancel=gc.onpointerleave=()=>gp=null;new IntersectionObserver(e=>{gv=e[0].isIntersecting;if(gv)for(let i=0;i<7;i++)setTimeout(()=>ss[i]=6,i*70)}).observe(gc);requestAnimationFrame(strum);
 $('iso').innerHTML=isoArt(calm);$('map').innerHTML=radarArt('s');
 // amp: a seven-string, chugging on the low B. The seven strings are tuned to one B5 chord
 // (B1 F#2 B2 F#3 B3 F#4 B4), so any strum is in tune. The strings are modeled as real plucked strings
@@ -170,7 +170,8 @@ function cabIR(ac){const sr=ac.sampleRate,n=Math.round(sr*.045),b=ac.createBuffe
  let m=0;for(const v of d)m=Math.max(m,Math.abs(v));for(let k=0;k<n;k++)d[k]/=m*6;return b}
 function master(ac){const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=6;c.ratio.value=8;c.attack.value=.003;c.release.value=.15;const g=ac.createGain();g.gain.value=.9;c.connect(g).connect(ac.destination);return c}
 let ac,M,amps,leads,kickOut,takes,lastChug=[];
-function audio(){if(!ac){ac=new AudioContext;M=master(ac)}ac.resume();return ac}
+function audio(){if(!ac){ac=new AudioContext;M=master(ac);ac.onstatechange=()=>sndUI()}if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
+const heard=()=>sfx()&&ac?.state==='running';
 function rigUp(){audio();if(!amps){amps=[amp(ac,M,-.8),amp(ac,M,.8)];leads=[amp(ac,M,-.8,1.1),amp(ac,M,.8,1.1)];kickOut=ac.createGain();kickOut.gain.value=.5;kickOut.connect(M);takes=bake(ac)}}
 function bake(ac){const sr=ac.sampleRate,mk=(i,mute,side)=>{const d=pluck(sr,TUNE[i]*(side?1.0012:.9993),mute?.3:2.2,mute,1+i*7+side*101+(mute?13:0)),b=ac.createBuffer(1,d.length,sr);b.copyToChannel(d,0);return b};
  return[0,1].map(side=>TUNE.map((_,i)=>({ring:mk(i,false,side),mute:mk(i,true,side)})))}
@@ -180,7 +181,7 @@ function kick(ac,t){const o=ac.createOscillator(),e=ac.createGain(),n=ac.createB
  nf.type='bandpass';nf.frequency.value=3500;ne.gain.value=.5;n.buffer=buf;n.connect(nf).connect(ne).connect(kickOut);n.start(t)}
 // brushing a string: the two lowest chug palm-muted, the rest ring (7 strings)
 function chug(i){if(!amps||$('amp').getAttribute('aria-pressed')!=='true')return;const t=ac.currentTime;if(t-(lastChug[i]||0)<.07)return;lastChug[i]=t;note(ac,i,t,i>=5)}
-$('amp').onclick=()=>{const on=$('amp').getAttribute('aria-pressed')!=='true';$('amp').setAttribute('aria-pressed',on);$('amp').textContent=on?'Amp on':'Amp off';if(on){rigUp();chord()}};
+$('amp').onclick=()=>{const on=$('amp').getAttribute('aria-pressed')!=='true';$('amp').setAttribute('aria-pressed',on);$('amp').textContent=on?'Amp on':'Amp off';gc.classList.toggle('on',on);if(on){rigUp();chord()}};
 function chord(){const c=ac.currentTime+.05;[6,5,4,3,2,1,0].forEach((s,k)=>{note(ac,s,c+k*.014,false);setTimeout(()=>ss[s]=7,(50+k*14))});kick(ac,c)}
 
 // ---- headings decode from noise when they scroll into view (hacker style)
@@ -221,7 +222,7 @@ const CMD={
  cat:a=>a[0]==='about'?say("I build bots, apps and games, and automate everything around them. Most of it runs on Raspberry Pis at home, deployed by GitHub Actions. Off the clock: games with friends and a seven-string tuned low."):say(`cat: ${a[0]||''}: No such file. Try cat about.`,'e'),
  neofetch:()=>{const L=LOGO.split('\n'),I=[`<span class="c">stormerg</span>@<span class="c">massachusetts</span>`,'---------------------',`Role: software engineer`,`Projects: ${all().length}`,`Contributions: ${D.total} this year`,`Languages: ${D.langs.slice(0,3).map(l=>l[0]).join(', ')}`,`Runs on: Raspberry Pi + GitHub Actions`,`Guitar: seven-string, low B`];say(T.out.clientWidth<520?L.join('\n')+'\n'+I.join('\n'):L.map((l,i)=>l+'  '+(I[i]||'')).join('\n')+'\n               '+(I[7]||''))},
  links:()=>say(D.links.concat(D.support).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.name}</a>`).join('   ')),
- play:a=>{if(a[0]!=='riff')return say('usage: play riff','e');say('🤘 My favorite band is Trivium. This is the opening of Crown In The Grave.');$('off').scrollIntoView({behavior:calm?'auto':'smooth'});const b=$('amp');if(b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed',true);b.textContent='Amp on'}riff()},
+ play:a=>{if(a[0]!=='riff')return say('usage: play riff','e');say('🤘 My favorite band is Trivium. This is the opening of Crown In The Grave.');$('off').scrollIntoView({behavior:calm?'auto':'smooth'});const b=$('amp');if(b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed',true);b.textContent='Amp on';gc.classList.add('on')}riff()},
  storm:()=>{say('⚡ Incoming.'+(sfx()?'':' (Turn on sound for the thunder: <span class="c">sound on</span>)'));burst()},
  sound:a=>{const on=a[0]!=='off';if(sfx()!==on)snd.click();say(on?'Sound on. Hover around, or try storm.':'Sound off.')},
  sudo:()=>say('sudo: you already have full power here. Use it wisely: play riff, storm, repeat.'),
@@ -257,7 +258,7 @@ function riff(){rigUp();const X=60/142/4,t0=ac.currentTime+.08,at=k=>t0+k*X;
   [48,'F',2],[50,'C',0],[52,'F',2],[54,'F',3],[56,'F',3,[[1,7]]],[58,'C',0],[60,'F',6,[[3.6,10]]]];
  // a picked note on the F# string stops the one ringing there (one string, one note); the C# string rings on
  seq.forEach(([k,str,fret,sl=[]],i)=>{const next=seq.slice(i+1).find(n=>n[1]===str),len=next?(next[0]-k)*X:0;ring(str,fret,at(k),sl.map(([d,f])=>[d*X,f]),len?len+.02:0)})}
-// ---- site sounds: off until you turn them on (remembered). Thunder for strikes you cause, quiet ticks on hover and click.
+// ---- site sounds: on unless you turned them off (remembered). Thunder for strikes you cause, quiet ticks on hover and click.
 let nb;function noiseBuf(){if(!nb){const n=ac.sampleRate*4;nb=ac.createBuffer(1,n,ac.sampleRate);const d=nb.getChannelData(0);let b=0;for(let k=0;k<n;k++){const w=Math.random()*2-1;b=.97*b+.03*w;d[k]=w*.4+b*3}}return nb}
 const sfx=()=>$('snd').getAttribute('aria-pressed')==='true';
 // thunder, built the way real thunder sounds: a tearing crack (a burst of crackles), then deep rolling
@@ -279,12 +280,12 @@ let clip=null,clipBus=null;function loadClips(){if(clip||loadClips.busy)return;l
  .then(e=>{clip=Object.fromEntries(e)}).catch(()=>{loadClips.busy=0});if(window.CLIPS)go();else{const sc=document.createElement('script');sc.src='snd/clips.js';sc.onload=go;sc.onerror=()=>loadClips.busy=0;document.head.append(sc)}}
 function playClip(kind,at,gain,rate=1){const pool=clip?.[kind];if(!pool)return false;if(!clipBus){clipBus=ac.createGain();clipBus.gain.value=.75;clipBus.connect(ac.destination)}
  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pool[Math.random()*pool.length|0];s.playbackRate.value=rate;g.gain.value=gain;s.connect(g).connect(clipBus);s.start(ac.currentTime+at);return true}
-function zap(v=1){if(!sfx())return;audio();playClip('zap',0,.45*v,.94+Math.random()*.12)}
-function thunder(near=1){if(!sfx())return;audio();if(near>.8?playClip('close',.03,1,.95+Math.random()*.08):playClip('far',.35+Math.random()*.5,.65,.9+Math.random()*.12))return;const kind=near>.8?'close':'far',pool=bank[kind],t=ac.currentTime+(near>.8?.02:.35+Math.random()*.5),src=ac.createBufferSource(),dry=ac.createGain(),wet=ac.createGain(),rv=ac.createConvolver(),tone=ac.createBiquadFilter();
+function zap(v=1){if(!heard())return;playClip('zap',0,.45*v,.94+Math.random()*.12)}
+function thunder(near=1){if(!heard())return;if(near>.8?playClip('close',.03,1,.95+Math.random()*.08):playClip('far',.35+Math.random()*.5,.65,.9+Math.random()*.12))return;const kind=near>.8?'close':'far',pool=bank[kind],t=ac.currentTime+(near>.8?.02:.35+Math.random()*.5),src=ac.createBufferSource(),dry=ac.createGain(),wet=ac.createGain(),rv=ac.createConvolver(),tone=ac.createBiquadFilter();
  src.buffer=pool.length?pool[Math.random()*pool.length|0]:thunderBuf(near);if(!pool.length)pool.push(src.buffer);rv.buffer=sky();tone.type='lowpass';tone.frequency.value=near>.8?9000:2800;dry.gain.value=near>.8?.95:.45;wet.gain.value=.5;
  const bus=ac.createGain();bus.gain.value=.62;bus.connect(ac.destination);   // around the guitar limiter, so the swells keep their shape
  src.connect(tone);tone.connect(dry).connect(bus);tone.connect(rv).connect(wet).connect(bus);src.start(t)}
-function tick(f=2300,v=.035){if(!sfx())return;audio();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(g).connect(M);o.start(t);o.stop(t+.04)}
+function tick(f=2300,v=.035){if(!heard())return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.035);o.connect(g).connect(M);o.start(t);o.stop(t+.04)}
 // steady rain while sound is on: a soft hiss plus random drops, fading in and out
 let rain=null;function rainOn(on){audio();if(on&&!rain){const g=ac.createGain(),h=ac.createBufferSource(),hf=ac.createBiquadFilter(),hp=ac.createBiquadFilter();g.gain.value=0;g.connect(M);
  h.buffer=noiseBuf();h.loop=true;hf.type='lowpass';hf.frequency.value=5200;hp.type='highpass';hp.frequency.value=500;const hg=ac.createGain();hg.gain.value=.05;h.connect(hp).connect(hf).connect(hg).connect(g);h.start();
@@ -292,10 +293,14 @@ let rain=null;function rainOn(on){audio();if(on&&!rain){const g=ac.createGain(),
  g.gain.setTargetAtTime(1,ac.currentTime,.8);rain={g,h,drops}}
  else if(!on&&rain){const r=rain;rain=null;r.g.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{r.h.stop();clearInterval(r.drops);r.g.disconnect()},1500)}}
 document.addEventListener('visibilitychange',()=>{if(rain)rain.g.gain.setTargetAtTime(document.hidden?0:1,ac.currentTime,.3)});
-const snd=$('snd');snd.setAttribute('aria-pressed',localStorage.getItem('sound')==='on');const sndUI=()=>{const on=sfx();snd.querySelector('span').textContent=on?'Sound on':'Sound off'};sndUI();
-snd.onclick=()=>{snd.setAttribute('aria-pressed',!sfx());localStorage.setItem('sound',sfx()?'on':'off');sndUI();rainOn(sfx());if(sfx())loadClips();if(sfx())tick(1600,.06)};
-// browsers only allow audio after a click or key press, so a remembered "on" starts the rain at your first one
-if(sfx())addEventListener('pointerdown',()=>{rainOn(true);loadClips()},{once:true});
+const snd=$('snd');snd.setAttribute('aria-pressed',localStorage.getItem('sound')!=='off');
+// green only while sound is on AND the browser lets it play; until the first tap it waits
+function sndUI(){const on=sfx(),go=on&&ac?.state==='running';snd.classList.toggle('wait',on&&!go);snd.querySelector('span').textContent=go?'Sound on':on?(matchMedia('(hover:hover)').matches?'Click for sound':'Tap for sound'):'Sound off'}sndUI();
+function wake(){if(!sfx())return;audio();rainOn(true);loadClips()}
+snd.onclick=()=>{if(snd.classList.contains('wait'))return wake();snd.setAttribute('aria-pressed',!sfx());localStorage.setItem('sound',sfx()?'on':'off');if(sfx())wake();else if(rain)rainOn(false);sndUI();if(sfx())tick(1600,.06)};
+// browsers allow audio only after a tap, click or key press (a touch that merely starts doesn't count on iPhone)
+['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,()=>{if(sfx()&&ac?.state!=='running')wake()},true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(sfx()||$('amp').getAttribute('aria-pressed')==='true')&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 document.addEventListener('pointerover',e=>{const el=e.target.closest('.card,.btn,.node,.flow button,.more a,dialog li button');if(el&&!el.contains(e.relatedTarget))tick()});
 document.addEventListener('click',e=>{if(e.target.closest('a,button')&&!e.target.closest('#snd'))tick(1400,.05)});
 </script></body></html>
