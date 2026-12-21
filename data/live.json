@@ -1,6 +1,6 @@
 {
- "fetched": "2026-12-21T06:14:26.646Z",
- "contributions": 526,
+ "fetched": "2026-12-21T16:52:48.570Z",
+ "contributions": 528,
  "days": [
   [
    "2025-12-21",
@@ -1464,30 +1464,19 @@
   ],
   [
    "2026-12-21",
-   2
+   4
   ]
  ],
  "publicRepos": 13,
  "repos": {
-  "cgoulart35": {
-   "description": "StormerG: stormerg.com and my GitHub profile, built from one set of data.",
-   "stars": 1,
-   "pushed": "2026-12-21T05:43:28Z",
-   "archived": false,
-   "languages": {
-    "JavaScript": 59361,
-    "HTML": 50811
-   },
-   "releases": []
-  },
   "Zipplepop": {
    "description": "A colorful pocketful of satisfying fidgets for busy hands and busy brains. Free, offline, no ads.",
    "stars": 1,
-   "pushed": "2026-12-21T05:16:44Z",
+   "pushed": "2026-12-21T07:05:31Z",
    "archived": false,
    "languages": {
-    "Dart": 980591,
-    "Python": 126049,
+    "Dart": 989498,
+    "Python": 131667,
     "Shell": 11351,
     "Kotlin": 6632,
     "Swift": 3183,
@@ -1495,6 +1484,10 @@
     "Objective-C": 38
    },
    "releases": [
+    {
+     "tag": "v0.10.2",
+     "date": "2026-12-21T07:24:23Z"
+    },
     {
      "tag": "v0.10.1",
      "date": "2026-12-21T05:32:57Z"
@@ -1510,12 +1503,19 @@
     {
      "tag": "v0.9.0",
      "date": "2026-12-20T18:05:15Z"
-    },
-    {
-     "tag": "v0.8.0",
-     "date": "2026-12-20T04:48:07Z"
     }
    ]
+  },
+  "cgoulart35": {
+   "description": "StormerG: stormerg.com and my GitHub profile, built from one set of data.",
+   "stars": 1,
+   "pushed": "2026-12-21T06:27:23Z",
+   "archived": false,
+   "languages": {
+    "JavaScript": 65719,
+    "HTML": 56999
+   },
+   "releases": []
   },
   "GBot": {
    "description": "GBot: an AI agent that can use every feature, plus games, music, reminders and a currency for your Discord server. A Dockerized Python bot (nextcord + Firebase) with every feature on a card of buttons, 100% test coverage, Claude-reviewed PRs, and fully automated CI/CD to a Raspberry Pi.",
