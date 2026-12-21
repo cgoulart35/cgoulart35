@@ -1,0 +1,10 @@
+# The build has no npm dependencies (plain Node scripts), so only the workflow's actions need watching.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

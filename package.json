@@ -1,0 +1,15 @@
+{
+  "name": "cgoulart35",
+  "private": true,
+  "type": "module",
+  "description": "StormerG: the stormerg.com website and the GitHub profile README, built from one set of data.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-live.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "qa": "node scripts/qa.mjs"
+  }
+}
