@@ -222,7 +222,7 @@ const CMD={
  cat:a=>a[0]==='about'?say("I build bots, apps and games, and automate everything around them. Most of it runs on Raspberry Pis at home, deployed by GitHub Actions. Off the clock: games with friends and a seven-string tuned low."):say(`cat: ${a[0]||''}: No such file. Try cat about.`,'e'),
  neofetch:()=>{const L=LOGO.split('\n'),I=[`<span class="c">stormerg</span>@<span class="c">massachusetts</span>`,'---------------------',`Role: software engineer`,`Projects: ${all().length}`,`Contributions: ${D.total} this year`,`Languages: ${D.langs.slice(0,3).map(l=>l[0]).join(', ')}`,`Runs on: Raspberry Pi + GitHub Actions`,`Guitar: seven-string, low B`];say(T.out.clientWidth<520?L.join('\n')+'\n'+I.join('\n'):L.map((l,i)=>l+'  '+(I[i]||'')).join('\n')+'\n               '+(I[7]||''))},
  links:()=>say(D.links.concat(D.support).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.name}</a>`).join('   ')),
- play:a=>{if(a[0]!=='riff')return say('usage: play riff','e');say('🤘 My favorite band is Trivium. This is the opening of Crown In The Grave.');$('off').scrollIntoView({behavior:calm?'auto':'smooth'});const b=$('amp');if(b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed',true);b.textContent='Amp on';gc.classList.add('on')}riff()},
+ play:a=>{if(a[0]!=='riff')return say('usage: play riff','e');say('🤘 My favorite band is Trivium. This is the opening of Crown In The Grave.');$('off').scrollIntoView({behavior:calm?'auto':'smooth'});riff()},
  storm:()=>{say('⚡ Incoming.'+(sfx()?'':' (Turn on sound for the thunder: <span class="c">sound on</span>)'));burst()},
  sound:a=>{const on=a[0]!=='off';if(sfx()!==on)snd.click();say(on?'Sound on. Hover around, or try storm.':'Sound off.')},
  sudo:()=>say('sudo: you already have full power here. Use it wisely: play riff, storm, repeat.'),
@@ -230,7 +230,7 @@ const CMD={
  clear:()=>T.out.innerHTML='',exit:()=>term(false),quit:()=>term(false),close:()=>term(false),
 };
 function run(line){say(`<span class="ps">~ $</span> <span class="c">${line.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`);const[c,...a]=line.trim().split(/\s+/);if(!c)return;(CMD[c.toLowerCase()]||(()=>say(`command not found: ${c.replace(/</g,'&lt;')}. Try help.`,'e')))(a)}
-function term(on=$('tw').hidden){$('tw').hidden=!on;if(on){if(!T.out.childElementCount)say('StormerG terminal. Type <span class="c">help</span> to see what you can do.');T.inp.focus()}else setTimeout(()=>$('term').focus(),0)}
+function term(on=$('tw').hidden){$('tw').hidden=!on;if(on){if(!T.out.childElementCount)say('StormerG terminal. Type <span class="c">help</span> to see what you can do.');T.inp.focus({preventScroll:true})}else setTimeout(()=>$('term').focus({preventScroll:true}),0)}
 $('term').onclick=()=>term();$('tw').addEventListener('click',e=>{if(!e.target.closest('a,button')&&!String(getSelection()))T.inp.focus()});$('tx').onclick=()=>term(false);
 T.inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=T.inp.value;T.inp.value='';if(v.trim()){T.hist.push(v);T.hi=T.hist.length}run(v)}
  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();T.hi=Math.max(0,Math.min(T.hist.length,T.hi+(e.key==='ArrowUp'?-1:1)));T.inp.value=T.hist[T.hi]||''}

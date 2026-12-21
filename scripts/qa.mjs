@@ -42,6 +42,15 @@ for (const [w, h, mobile, tag] of [[1440, 900, false, 'desktop'], [390, 844, tru
     run('help');run('whoami');run('ls');run('neofetch');await new Promise(r=>setTimeout(r,200));const out=$('to').textContent;run('exit');await new Promise(r=>setTimeout(r,200));
     return {help:out.includes('Commands'),ls:out.includes(DATA.featured[0].name),closed:$('tw').hidden}})()`);
   ok(`site ${tag}: terminal`, term?.help && term?.ls && term?.closed, JSON.stringify(term));
+  // closing the terminal keeps your place; play riff scrolls to the guitar and leaves the amp as it was
+  const stay = await ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),run=c=>{$('ti').value=c;$('ti').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))};
+    scrollTo({top:1500,behavior:'instant'});await w(100);const y=scrollY,moved={};
+    for(const how of ['exit','quit','close','x']){term(true);await w(50);if(how==='x')$('tx').click();else run(how);await w(250);moved[how]=scrollY-y}
+    const amp=()=>$('amp').getAttribute('aria-pressed'),riff=async()=>{scrollTo({top:0,behavior:'instant'});term(true);run('play riff');await w(1500);const b=$('off').getBoundingClientRect();run('exit');await w(100);return b.top<innerHeight&&b.bottom>0};
+    const off0=amp(),seenOff=await riff(),off1=amp();$('amp').click();const seenOn=await riff(),on1=amp();$('amp').click();
+    return {moved,off:[off0,off1],on:on1,seen:seenOff&&seenOn}})()`);
+  ok(`site ${tag}: closing the terminal keeps the scroll position`, stay && Object.values(stay.moved).every(v => v === 0), JSON.stringify(stay?.moved));
+  ok(`site ${tag}: play riff scrolls to the guitar, amp left as it was`, stay?.seen && stay.off.join() === 'false,false' && stay.on === 'true', JSON.stringify(stay));
   const jump = await ev(`(async()=>{pal();await new Promise(r=>setTimeout(r,100));$('q').value='activity';$('q').dispatchEvent(new Event('input'));
     $('q').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,900));return Math.abs(document.getElementById('activity').getBoundingClientRect().top)<200})()`);
   ok(`site ${tag}: jump list goes to Activity`, jump);
