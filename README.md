@@ -6,7 +6,7 @@ I build bots, apps and games, and automate everything around them. See it all at
 <a href="https://www.linkedin.com/in/christopher-goulart"><img src="img/btn-linkedin.svg" alt="LinkedIn" height="50"></a>
 <a href="https://discord.stormerg.com"><img src="img/btn-discord.svg" alt="Discord" height="50"></a>
 
-<picture><source media="(max-width: 600px)" srcset="img/stats-m.svg"><img src="img/stats.svg" alt="528 contributions in the last year, 13 public repos of my own, v0.10.2 latest release (Zipplepop), 4 projects live" width="100%"></picture>
+<picture><source media="(max-width: 600px)" srcset="img/stats-m.svg"><img src="img/stats.svg" alt="529 contributions in the last year, 13 public repos of my own, v0.10.2 latest release (Zipplepop), 4 projects live" width="100%"></picture>
 
 <img src="https://komarev.com/ghpvc/?username=cgoulart35&style=flat-square&color=b7e84b&label=profile%20views" alt="Profile views">
 
@@ -23,7 +23,7 @@ I build bots, apps and games, and automate everything around them. See it all at
 
 <img src="img/h-activity.svg" alt="Activity" height="46">
 
-<picture><source media="(max-width: 600px)" srcset="img/storm-m.svg"><img src="img/storm.svg" alt="528 contributions in 12 months, with lightning on the busiest days" width="100%"></picture>
+<picture><source media="(max-width: 600px)" srcset="img/storm-m.svg"><img src="img/storm.svg" alt="529 contributions in 12 months, with lightning on the busiest days" width="100%"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="img/latest-m.svg"><img src="img/latest.svg" alt="Latest: Dec 21 Zipplepop v0.10.2 released; Dec 20 Zipplepop v0.10.0 released; Dec 7 GBot updated, CI passing; Oct 23 The Long Night updated, CI passing. Built with Python, Flutter, JavaScript, Docker, Firebase, GitHub Actions, Raspberry Pi, Claude Code" width="100%"></picture>
 
